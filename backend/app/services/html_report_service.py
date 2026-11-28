@@ -13,9 +13,33 @@ def generate_html_report(report: dict, output_path: str) -> str:
     correlations = report["correlations"]["records"]
     timeline = report["investigation_timeline"]["events"]
 
-    def safe(value):
-        return html.escape(str(value if value is not None else ""))
+    risk = report.get("risk_assessment", {})
 
+    def safe(value):
+        return html.escape(
+            str(value if value is not None else "")
+        )
+
+    # Risk assessment information
+    verdict = risk.get("verdict", "NOT_ASSESSED")
+    risk_level = risk.get("risk_level", "unknown")
+    risk_explanation = risk.get(
+        "explanation",
+        "No risk assessment explanation available."
+    )
+
+    verdict_class = (
+        verdict.lower()
+        if verdict.lower() in {
+            "no_threat_detected",
+            "needs_review",
+            "inconclusive",
+            "high_concern"
+        }
+        else "unknown"
+    )
+
+    # Evidence table
     evidence_rows = ""
 
     for item in evidence:
@@ -28,6 +52,7 @@ def generate_html_report(report: dict, output_path: str) -> str:
         </tr>
         """
 
+    # Correlation table
     correlation_rows = ""
 
     for item in correlations:
@@ -39,6 +64,31 @@ def generate_html_report(report: dict, output_path: str) -> str:
         </tr>
         """
 
+    # Risk findings
+    finding_rows = ""
+
+    for finding in risk.get("findings", []):
+
+        evidence_ids = finding.get(
+            "supporting_evidence_ids", []
+        )
+
+        evidence_id_list = (
+            "<br>".join(safe(item) for item in evidence_ids)
+            if evidence_ids
+            else "No direct evidence IDs"
+        )
+
+        finding_rows += f"""
+        <tr>
+            <td>{safe(finding.get("finding"))}</td>
+            <td>{safe(finding.get("severity"))}</td>
+            <td>{safe(finding.get("description"))}</td>
+            <td>{evidence_id_list}</td>
+        </tr>
+        """
+
+    # Timeline table
     timeline_rows = ""
 
     for item in timeline:
@@ -51,14 +101,25 @@ def generate_html_report(report: dict, output_path: str) -> str:
         </tr>
         """
 
+    # Limitations
     limitations = "".join(
         f"<li>{safe(item)}</li>"
         for item in report.get("limitations", [])
     )
 
+    # Analysis errors
+    errors = summary.get("analyzer_errors", [])
+
+    error_rows = "".join(
+        f"<li><b>{safe(item.get('analyzer'))}:</b> "
+        f"{safe(item.get('error'))}</li>"
+        for item in errors
+    )
+
     document = f"""
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -66,6 +127,7 @@ def generate_html_report(report: dict, output_path: str) -> str:
 <title>MALTRACE Investigation Report</title>
 
 <style>
+
 body {{
     font-family: Arial, sans-serif;
     background: #f4f7f5;
@@ -86,7 +148,9 @@ header {{
     border-radius: 12px;
 }}
 
-h1 {{ margin-bottom: 5px; }}
+h1 {{
+    margin-bottom: 5px;
+}}
 
 h2 {{
     color: #183b32;
@@ -118,6 +182,41 @@ h2 {{
     display: block;
     font-size: 26px;
     margin-top: 8px;
+}}
+
+.verdict {{
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: 1px solid #dce8e0;
+}}
+
+.no_threat_detected {{
+    background: #e9f5ed;
+    border-color: #9ac9a7;
+}}
+
+.needs_review {{
+    background: #fff4dc;
+    border-color: #e5c77c;
+}}
+
+.inconclusive {{
+    background: #f0eef5;
+    border-color: #c8bfdc;
+}}
+
+.high_concern {{
+    background: #fcebea;
+    border-color: #e5a3a0;
+}}
+
+.unknown {{
+    background: #edf1ef;
+}}
+
+.verdict strong {{
+    font-size: 22px;
 }}
 
 .hash {{
@@ -153,9 +252,20 @@ footer {{
 }}
 
 @media print {{
-    body {{ background: white; padding: 10px; }}
-    .card {{ break-inside: avoid; }}
+    body {{
+        background: white;
+        padding: 10px;
+    }}
+
+    .card, header, .verdict {{
+        break-inside: avoid;
+    }}
+
+    table {{
+        font-size: 10px;
+    }}
 }}
+
 </style>
 </head>
 
@@ -170,9 +280,26 @@ footer {{
 </header>
 
 <section class="card">
+    <h2>Risk Assessment</h2>
+
+    <div class="verdict {verdict_class}">
+        <p>Overall Assessment</p>
+        <strong>{safe(verdict)}</strong>
+        <p>Risk Level: {safe(risk_level)}</p>
+        <p>{safe(risk_explanation)}</p>
+    </div>
+
+    <p>
+        This assessment is based on available static-analysis
+        observations. It is not proof of file behaviour.
+    </p>
+</section>
+
+<section class="card">
     <h2>Executive Summary</h2>
 
     <div class="grid">
+
         <div class="stat">
             Evidence Records
             <strong>{len(evidence)}</strong>
@@ -190,14 +317,33 @@ footer {{
 
         <div class="stat">
             Analyzer Errors
-            <strong>{len(summary.get("analyzer_errors", []))}</strong>
+            <strong>{len(errors)}</strong>
         </div>
+
+        <div class="stat">
+            Risk Findings
+            <strong>{len(risk.get("findings", []))}</strong>
+        </div>
+
+    </div>
+</section>
+
+<section class="card">
+    <h2>Risk Findings</h2>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Explanation</th>
+            <th>Supporting Evidence IDs</th>
+        </tr>
+        {finding_rows}
+    </table>
     </div>
 
-    <p>
-        This report documents static-analysis findings.
-        It does not establish a definitive malware verdict.
-    </p>
+    {"" if risk.get("findings") else "<p>No risk findings were recorded.</p>"}
 </section>
 
 <section class="card">
@@ -265,6 +411,13 @@ footer {{
         {timeline_rows}
     </table>
     </div>
+</section>
+
+<section class="card">
+    <h2>Analysis Errors</h2>
+    <ul>
+        {error_rows if error_rows else "<li>No analyzer errors recorded.</li>"}
+    </ul>
 </section>
 
 <section class="card">

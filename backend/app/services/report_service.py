@@ -8,18 +8,32 @@ def generate_investigation_report(
     analysis: dict,
     evidence: list,
     correlations: list,
-    timeline: dict
+    timeline: dict,
+    risk_assessment: dict | None = None
 ) -> dict:
 
     file_info = analysis.get("file_information", {})
     hashes = file_info.get("hashes", {})
+
+    if risk_assessment is None:
+        risk_assessment = {
+            "verdict": "NOT_ASSESSED",
+            "risk_level": "unknown",
+            "explanation": (
+                "Risk assessment has not yet been connected "
+                "to the investigation pipeline."
+            ),
+            "findings": [],
+            "supporting_evidence_ids": [],
+            "analysis_errors": []
+        }
 
     return {
         "report_metadata": {
             "platform": "MALTRACE",
             "report_type": "Static Malware Investigation",
             "generated_at": datetime.now(timezone.utc).isoformat(),
-            "report_version": "1.0"
+            "report_version": "1.1"
         },
 
         "file_identification": {
@@ -41,6 +55,8 @@ def generate_investigation_report(
             ),
             "analyzer_errors": analysis.get("errors", [])
         },
+
+        "risk_assessment": risk_assessment,
 
         "analyzer_results": analysis.get("analyzers", {}),
 
@@ -65,7 +81,10 @@ def generate_investigation_report(
             "YARA matches must be interpreted in context.",
             "Correlation findings represent inferred relationships, "
             "not confirmed behaviour.",
-            "This report does not establish a definitive malware verdict."
+            "A lack of detected indicators does not establish "
+            "that a file is safe or benign.",
+            "Risk assessments depend on the available analyzers "
+            "and detection rules."
         ]
     }
 

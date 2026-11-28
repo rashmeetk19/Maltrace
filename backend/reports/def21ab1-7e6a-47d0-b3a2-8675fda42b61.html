@@ -1,0 +1,4819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MALTRACE Investigation Report</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #20352e;
+    margin: 0;
+    padding: 35px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    background: #183b32;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #183b32;
+    border-bottom: 2px solid #dce8e0;
+    padding-bottom: 10px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-top: 22px;
+    border-radius: 10px;
+    border: 1px solid #dce8e0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    background: #edf4ef;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 8px;
+}
+
+.verdict {
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: 1px solid #dce8e0;
+}
+
+.no_threat_detected {
+    background: #e9f5ed;
+    border-color: #9ac9a7;
+}
+
+.needs_review {
+    background: #fff4dc;
+    border-color: #e5c77c;
+}
+
+.inconclusive {
+    background: #f0eef5;
+    border-color: #c8bfdc;
+}
+
+.high_concern {
+    background: #fcebea;
+    border-color: #e5a3a0;
+}
+
+.unknown {
+    background: #edf1ef;
+}
+
+.verdict strong {
+    font-size: 22px;
+}
+
+.hash {
+    overflow-wrap: anywhere;
+    font-family: monospace;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e5ebe7;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #edf4ef;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+footer {
+    margin-top: 30px;
+    color: #687b72;
+    font-size: 12px;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 10px;
+    }
+
+    .card, header, .verdict {
+        break-inside: avoid;
+    }
+
+    table {
+        font-size: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>MALTRACE</h1>
+    <p>Evidence-driven Malware Analysis & Investigation</p>
+    <p>Static Investigation Report</p>
+    <small>Generated: 2026-11-28T17:18:34.143184+00:00</small>
+</header>
+
+<section class="card">
+    <h2>Risk Assessment</h2>
+
+    <div class="verdict no_threat_detected">
+        <p>Overall Assessment</p>
+        <strong>NO_THREAT_DETECTED</strong>
+        <p>Risk Level: no_known_indicators</p>
+        <p>The current static checks did not identify meaningful suspicious findings. This does not establish that the file is safe or benign.</p>
+    </div>
+
+    <p>
+        This assessment is based on available static-analysis
+        observations. It is not proof of file behaviour.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Executive Summary</h2>
+
+    <div class="grid">
+
+        <div class="stat">
+            Evidence Records
+            <strong>321</strong>
+        </div>
+
+        <div class="stat">
+            Correlations
+            <strong>0</strong>
+        </div>
+
+        <div class="stat">
+            Timeline Events
+            <strong>321</strong>
+        </div>
+
+        <div class="stat">
+            Analyzer Errors
+            <strong>0</strong>
+        </div>
+
+        <div class="stat">
+            Risk Findings
+            <strong>1</strong>
+        </div>
+
+    </div>
+</section>
+
+<section class="card">
+    <h2>Risk Findings</h2>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Explanation</th>
+            <th>Supporting Evidence IDs</th>
+        </tr>
+        
+        <tr>
+            <td>NON_MALWARE_YARA_MATCH</td>
+            <td>informational</td>
+            <td>YARA rules matched, but the current matching rules are not explicitly classified as validated malware detection rules.</td>
+            <td>d3e40fb8-4da2-4ca7-80ef-cc9e9573caec</td>
+        </tr>
+        
+    </table>
+    </div>
+
+    
+</section>
+
+<section class="card">
+    <h2>File Identification</h2>
+
+    <p><b>Filename:</b> notepad.exe</p>
+    <p><b>File Size:</b> 360448 bytes</p>
+    <p><b>Extension:</b> .exe</p>
+    <p><b>MD5:</b> <span class="hash">ffc9cb93f506ef7748c5c412768add3c</span></p>
+    <p><b>SHA-256:</b> <span class="hash">2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f</span></p>
+</section>
+
+<section class="card">
+    <h2>Analysis Summary</h2>
+
+    <p>Analysis type: static</p>
+    <p>Execution performed: False</p>
+    <p>Successful analyzers: 6</p>
+</section>
+
+<section class="card">
+    <h2>Evidence Register</h2>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Finding</th>
+            <th>Source</th>
+            <th>Evidence ID</th>
+        </tr>
+        
+        <tr>
+            <td>urls</td>
+            <td>http://schemas.microsoft.com/SMI/2016/WindowsSettings</td>
+            <td>indicator_analyzer</td>
+            <td>98d1bd84-0d33-47fc-bd93-7222097c5f6d</td>
+        </tr>
+        
+        <tr>
+            <td>urls</td>
+            <td>https://go.microsoft.com/fwlink/?LinkId=834783</td>
+            <td>indicator_analyzer</td>
+            <td>cac4889c-2c93-494e-aa05-bb8ede7bafd7</td>
+        </tr>
+        
+        <tr>
+            <td>urls</td>
+            <td>https://go.microsoft.com/fwlink/p/?linkid=838060</td>
+            <td>indicator_analyzer</td>
+            <td>a858aae9-d9f9-4a1f-ad6d-0b5422a085e8</td>
+        </tr>
+        
+        <tr>
+            <td>ipv4_addresses</td>
+            <td>5.1.0.0</td>
+            <td>indicator_analyzer</td>
+            <td>f6da5fbf-c798-4f64-91bb-7dbebdb1e0a3</td>
+        </tr>
+        
+        <tr>
+            <td>ipv4_addresses</td>
+            <td>6.0.0.0</td>
+            <td>indicator_analyzer</td>
+            <td>8976de5f-12e9-4650-80e4-da30d9f74a1e</td>
+        </tr>
+        
+        <tr>
+            <td>yara_match</td>
+            <td>MALTRACE_PE_Header</td>
+            <td>yara_analyzer</td>
+            <td>d3e40fb8-4da2-4ca7-80ef-cc9e9573caec</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetMapMode</td>
+            <td>pe_analyzer</td>
+            <td>1aa5be4a-c67d-4286-a0a6-9922b0e2fbf6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetViewportExtEx</td>
+            <td>pe_analyzer</td>
+            <td>f4533cfa-2220-4149-a884-82960a0410a6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetWindowExtEx</td>
+            <td>pe_analyzer</td>
+            <td>4f727b20-cc99-4460-930d-1063e6014e8f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LPtoDP</td>
+            <td>pe_analyzer</td>
+            <td>f15497a0-827e-4f11-be36-95615d09222d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetBkMode</td>
+            <td>pe_analyzer</td>
+            <td>f66fb699-0ebb-4da5-ba44-c22857330289</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetTextMetricsW</td>
+            <td>pe_analyzer</td>
+            <td>581f4a42-6c92-42d8-9e7b-115ed1d45b4c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>TextOutW</td>
+            <td>pe_analyzer</td>
+            <td>3d14245c-456a-44a2-b9c4-f4fee3a00414</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>AbortDoc</td>
+            <td>pe_analyzer</td>
+            <td>b4b967b5-53a4-41fb-abd3-43c01ca2b2c7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EndDoc</td>
+            <td>pe_analyzer</td>
+            <td>4af6b76f-50df-4f5b-838d-585b33d9ea80</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetAbortProc</td>
+            <td>pe_analyzer</td>
+            <td>52afdd96-79cb-4a9c-9e9f-761d5fff2c29</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>StartDocW</td>
+            <td>pe_analyzer</td>
+            <td>81a77e84-2c92-41c8-af91-e29659e929e4</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>StartPage</td>
+            <td>pe_analyzer</td>
+            <td>fc4b9e31-7f09-4084-8202-a79a6be670aa</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateDCW</td>
+            <td>pe_analyzer</td>
+            <td>6ce9a28a-ad0c-4097-878d-2df04cbc94e0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EnumFontsW</td>
+            <td>pe_analyzer</td>
+            <td>0e788439-6ec6-4771-8695-59b3190c4fbe</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetTextFaceW</td>
+            <td>pe_analyzer</td>
+            <td>77ba419a-34a6-4235-bb82-462396e3479d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDeviceCaps</td>
+            <td>pe_analyzer</td>
+            <td>b509fab5-0a4f-4dbd-9bd7-b7e3348187fd</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DeleteDC</td>
+            <td>pe_analyzer</td>
+            <td>de759656-ca34-46ee-88a8-2bacea523b41</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DeleteObject</td>
+            <td>pe_analyzer</td>
+            <td>d321c945-93c9-4e10-92e8-d2c84b2b8f7c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetBkColor</td>
+            <td>pe_analyzer</td>
+            <td>bf7727a5-4400-4e14-9681-4fb7cbefe074</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateSolidBrush</td>
+            <td>pe_analyzer</td>
+            <td>fdc99fea-afa0-4c6a-9d0a-d6960a6cbffb</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetTextExtentPoint32W</td>
+            <td>pe_analyzer</td>
+            <td>64472019-61e3-49c0-800c-1a3f2c6aff0e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SelectObject</td>
+            <td>pe_analyzer</td>
+            <td>9e7600ae-360d-4961-b630-a9cc72aaf781</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateCompatibleDC</td>
+            <td>pe_analyzer</td>
+            <td>6ff988dd-1790-4bca-8efb-2502b44c1805</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EndPage</td>
+            <td>pe_analyzer</td>
+            <td>98f55b13-8826-43b9-a6b2-361ca02614b9</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateFontIndirectW</td>
+            <td>pe_analyzer</td>
+            <td>992b8349-6510-4117-bcdf-9af638cefeba</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>PostQuitMessage</td>
+            <td>pe_analyzer</td>
+            <td>f7c324a0-2d9e-4fbc-bd38-5bbcf25b8ade</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>BeginPaint</td>
+            <td>pe_analyzer</td>
+            <td>f337db1d-0c12-4efd-828c-df4fb7986cc8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EndPaint</td>
+            <td>pe_analyzer</td>
+            <td>c2d4d0fa-eb46-4de2-adcc-97271028cbf0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FillRect</td>
+            <td>pe_analyzer</td>
+            <td>597f0d8a-ac8d-4356-98b3-2dc3fd15b749</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DrawTextW</td>
+            <td>pe_analyzer</td>
+            <td>20ba07f2-223b-4218-9cd2-c25073a91eab</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DrawFocusRect</td>
+            <td>pe_analyzer</td>
+            <td>4eb3f109-d34a-4065-8a8f-ea92de2ace94</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DefWindowProcW</td>
+            <td>pe_analyzer</td>
+            <td>e184c478-6602-4c5d-a7e6-a19d95b1e076</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>TrackMouseEvent</td>
+            <td>pe_analyzer</td>
+            <td>76bc67da-4878-4dc0-837a-0743b7f2a598</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>InvalidateRect</td>
+            <td>pe_analyzer</td>
+            <td>cb2d88cd-13e4-4069-9c46-c03e62a590a2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DestroyIcon</td>
+            <td>pe_analyzer</td>
+            <td>e0fc1617-3838-47dc-95e7-1ea90ce7cd4b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetThreadDpiAwarenessContext</td>
+            <td>pe_analyzer</td>
+            <td>91f1842b-3e64-4266-91d7-03822bd700a2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DialogBoxParamW</td>
+            <td>pe_analyzer</td>
+            <td>8d2bf59d-d9d3-412f-a6db-4c8668b13a38</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LoadIconW</td>
+            <td>pe_analyzer</td>
+            <td>a4b3e829-e744-4ddf-8b1d-5066d7974926</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetFocus</td>
+            <td>pe_analyzer</td>
+            <td>63190a6e-b607-4788-875a-151758db532c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>MessageBoxW</td>
+            <td>pe_analyzer</td>
+            <td>48464286-d961-4ba4-9ed4-abe17734e403</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ShowWindow</td>
+            <td>pe_analyzer</td>
+            <td>e147de83-eda1-43cb-a58f-946b1435c950</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetCursor</td>
+            <td>pe_analyzer</td>
+            <td>5062c2c2-90cb-4dbd-871f-0c276e6ceec5</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetActiveWindow</td>
+            <td>pe_analyzer</td>
+            <td>3e2dbeb2-9720-43e5-8621-0b1c96b43f02</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EnableMenuItem</td>
+            <td>pe_analyzer</td>
+            <td>92f6bcba-e0bc-4abb-9d52-4c821d5b5ec5</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsIconic</td>
+            <td>pe_analyzer</td>
+            <td>c654d5c8-9c6e-4773-9d22-0842dd6792fd</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetFocus</td>
+            <td>pe_analyzer</td>
+            <td>776a9593-80c9-4a97-aea2-1e683b64b1bf</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>MessageBeep</td>
+            <td>pe_analyzer</td>
+            <td>87c3505e-aca8-4b51-838b-c96a861bcd45</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetForegroundWindow</td>
+            <td>pe_analyzer</td>
+            <td>999718b5-845c-44cc-a069-89a2cb1ff16a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDlgCtrlID</td>
+            <td>pe_analyzer</td>
+            <td>e4e56e1f-6640-49e1-89fa-66f919d4c107</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetWindowPos</td>
+            <td>pe_analyzer</td>
+            <td>8f7d322e-1010-4129-be38-bad1a1271d3a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RedrawWindow</td>
+            <td>pe_analyzer</td>
+            <td>2651f701-b182-4310-9ca2-b90f932006ba</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetKeyboardLayout</td>
+            <td>pe_analyzer</td>
+            <td>331041d6-3d33-4105-a11d-13cb670395bb</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CharNextW</td>
+            <td>pe_analyzer</td>
+            <td>6edc6719-0b85-49b8-aade-57f65e6a692b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetWinEventHook</td>
+            <td>pe_analyzer</td>
+            <td>4286939b-467d-4321-a891-3309c32fd085</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetMessageW</td>
+            <td>pe_analyzer</td>
+            <td>6f120170-b751-4423-b181-d9aabef2e9c1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>TranslateAcceleratorW</td>
+            <td>pe_analyzer</td>
+            <td>6b317bfc-def9-4dc5-9abc-2f14b0a77c4b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsDialogMessageW</td>
+            <td>pe_analyzer</td>
+            <td>2b8d210e-d507-4419-99e1-7e678f7037cd</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>TranslateMessage</td>
+            <td>pe_analyzer</td>
+            <td>eab94d73-e5f1-4a5d-85ed-611b094e5807</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DispatchMessageW</td>
+            <td>pe_analyzer</td>
+            <td>0e107254-f1d2-4a1c-a3ed-45b13e596309</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>UnhookWinEvent</td>
+            <td>pe_analyzer</td>
+            <td>c8fd02ef-7ee3-4d03-b51f-f8cbf6a67cbc</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetWindowTextW</td>
+            <td>pe_analyzer</td>
+            <td>6ba519bc-9e1f-43da-b1db-74b1f7de6f0f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetMenu</td>
+            <td>pe_analyzer</td>
+            <td>3acda644-b4c1-4aa4-9484-c866ca19428f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetSubMenu</td>
+            <td>pe_analyzer</td>
+            <td>80d61736-2e54-47a5-8193-9f6683da3105</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>OpenClipboard</td>
+            <td>pe_analyzer</td>
+            <td>f77974dc-23dc-44c0-98b8-a1ec9dbc845e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsClipboardFormatAvailable</td>
+            <td>pe_analyzer</td>
+            <td>a5a5a359-9ac8-4067-9cd5-bcb083d4970c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CloseClipboard</td>
+            <td>pe_analyzer</td>
+            <td>d9f212e5-61bc-4d50-b331-e1acc209b2bf</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CheckMenuItem</td>
+            <td>pe_analyzer</td>
+            <td>ece04b3b-3639-499a-abf7-2833f8eb9501</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetDlgItemTextW</td>
+            <td>pe_analyzer</td>
+            <td>b4445ff3-227f-4091-83e1-94b99aead757</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDlgItemTextW</td>
+            <td>pe_analyzer</td>
+            <td>941c7351-c252-4824-8cd8-5f09f2277798</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EndDialog</td>
+            <td>pe_analyzer</td>
+            <td>47db88dd-3979-4de5-b33b-7ca175a7b915</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SendDlgItemMessageW</td>
+            <td>pe_analyzer</td>
+            <td>505ea6ec-5ccc-4f47-8415-5319d3408119</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetScrollPos</td>
+            <td>pe_analyzer</td>
+            <td>687edf24-8d60-4435-bd82-b34a8fa84c55</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>UpdateWindow</td>
+            <td>pe_analyzer</td>
+            <td>1954ebf7-32e9-4da1-a8b1-2cd0062f5766</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetWindowPlacement</td>
+            <td>pe_analyzer</td>
+            <td>671054ec-db57-4b2d-bf03-05be71aca67d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetWindowPlacement</td>
+            <td>pe_analyzer</td>
+            <td>23c34250-afcb-4fd7-817c-43120932f45e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CharUpperW</td>
+            <td>pe_analyzer</td>
+            <td>74638f3c-5d73-44b5-a8be-de1fe2f58c62</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetSystemMenu</td>
+            <td>pe_analyzer</td>
+            <td>c9bd6fd4-7e82-4fd9-a33e-fec825eba150</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LoadAcceleratorsW</td>
+            <td>pe_analyzer</td>
+            <td>2c936f01-d1de-42b2-8137-4020e799921c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetWindowLongW</td>
+            <td>pe_analyzer</td>
+            <td>ffb698c6-915f-4fa7-9ef6-6792677ac833</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>MonitorFromWindow</td>
+            <td>pe_analyzer</td>
+            <td>f46fe948-e3f5-41b5-b092-6a8f7c76a524</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegisterWindowMessageW</td>
+            <td>pe_analyzer</td>
+            <td>d3de299f-4142-470f-9b87-341ed493bf17</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LoadCursorW</td>
+            <td>pe_analyzer</td>
+            <td>30f3b1f2-ae9e-4003-89b7-b7269ef5ccac</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LoadImageW</td>
+            <td>pe_analyzer</td>
+            <td>1cd653ac-169c-4101-ad1b-4702fbcd2b9e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegisterClassExW</td>
+            <td>pe_analyzer</td>
+            <td>c1c179ac-e974-42b3-ba74-b968f95d7edf</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetWindowLongW</td>
+            <td>pe_analyzer</td>
+            <td>7f4ca492-d64f-4a00-856f-557c66de85be</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>PeekMessageW</td>
+            <td>pe_analyzer</td>
+            <td>576ca9f1-cb5a-4882-a7f8-86e802027354</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetWindowTextW</td>
+            <td>pe_analyzer</td>
+            <td>951eaec7-aa53-47bb-ba7b-120aaf9e4b3a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EnableWindow</td>
+            <td>pe_analyzer</td>
+            <td>4753328e-64d2-44f6-bf10-d6e99a16ad84</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateDialogParamW</td>
+            <td>pe_analyzer</td>
+            <td>3e336adf-07df-41aa-972c-4b04a8640aab</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DrawTextExW</td>
+            <td>pe_analyzer</td>
+            <td>3eb82f44-f9c7-47e9-a60b-fb58c865fd33</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsWindow</td>
+            <td>pe_analyzer</td>
+            <td>2aa5131a-a89d-43b2-811f-f8c2e2a0512e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateDialogIndirectParamW</td>
+            <td>pe_analyzer</td>
+            <td>d35aee0d-5f5a-4b6d-a6e6-261098050d4f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetPropW</td>
+            <td>pe_analyzer</td>
+            <td>cb851a37-ca38-412c-b341-0c4869f34bd1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetPropW</td>
+            <td>pe_analyzer</td>
+            <td>3fec4f83-4506-4077-8f32-bcbd6080bde2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDlgItem</td>
+            <td>pe_analyzer</td>
+            <td>0b2ab598-8c25-4b64-b6f8-eed3936570d4</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RemovePropW</td>
+            <td>pe_analyzer</td>
+            <td>ad902d92-64c0-4268-860a-e901ceb8e3eb</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CheckDlgButton</td>
+            <td>pe_analyzer</td>
+            <td>8a139ca9-4d59-485e-91e3-c12d094278a7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CheckRadioButton</td>
+            <td>pe_analyzer</td>
+            <td>1874450b-c3c2-43e4-aa5d-b2e109ffee42</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsDlgButtonChecked</td>
+            <td>pe_analyzer</td>
+            <td>afa03e36-8d60-49b8-9858-ecbdbc76ae83</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>NotifyWinEvent</td>
+            <td>pe_analyzer</td>
+            <td>64ca905a-f25e-4ea4-9e14-0b8d8823bcac</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateWindowExW</td>
+            <td>pe_analyzer</td>
+            <td>e2748190-f9af-4de5-8018-4d4b4a846db8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetWindowTextLengthW</td>
+            <td>pe_analyzer</td>
+            <td>a1a205b6-9354-4195-b8f8-929ce6edbbf1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetClientRect</td>
+            <td>pe_analyzer</td>
+            <td>5e868387-dc22-4262-b030-5d555646f5cc</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DestroyWindow</td>
+            <td>pe_analyzer</td>
+            <td>19719d0a-f0be-4908-8644-2a3507128de0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDpiForWindow</td>
+            <td>pe_analyzer</td>
+            <td>d37e374f-804f-4f7c-8d40-ec06d8aff0de</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SystemParametersInfoForDpi</td>
+            <td>pe_analyzer</td>
+            <td>9342f250-4025-4e7a-ab8a-904430c87ff5</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SendMessageW</td>
+            <td>pe_analyzer</td>
+            <td>c05bac63-7164-4e58-83ba-e774a4f54a95</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>MoveWindow</td>
+            <td>pe_analyzer</td>
+            <td>efb6fb4f-441e-460d-a427-4a45f8201aff</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDC</td>
+            <td>pe_analyzer</td>
+            <td>50f8e42e-e946-4ada-ba8c-df0a3b6d1cdf</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LoadStringW</td>
+            <td>pe_analyzer</td>
+            <td>a95d563b-2f9d-4ac0-acc4-5080813a47b7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>PostMessageW</td>
+            <td>pe_analyzer</td>
+            <td>d7ae3367-2a5e-4c67-ad6a-9d58a76bb8c0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ReleaseDC</td>
+            <td>pe_analyzer</td>
+            <td>7a9da9c2-7fcf-496c-816d-5a77cae7124b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>wcscmp</td>
+            <td>pe_analyzer</td>
+            <td>252e084a-ae02-4298-80d3-f4ce82a49531</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>wcsnlen</td>
+            <td>pe_analyzer</td>
+            <td>0d63155e-8f9c-40e7-bce9-8fb153e5e79e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>memset</td>
+            <td>pe_analyzer</td>
+            <td>704e91c5-8051-4914-9609-4560f0b5e7cb</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_c_exit</td>
+            <td>pe_analyzer</td>
+            <td>e9645328-29c5-4223-8bb0-4f5e127cb05b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_initterm_e</td>
+            <td>pe_analyzer</td>
+            <td>ac15f7f3-855c-4f3d-a45f-7f553b95a410</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_initterm</td>
+            <td>pe_analyzer</td>
+            <td>2357abc6-fc3e-4f69-8273-a20a590a4c85</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_register_thread_local_exe_atexit_callback</td>
+            <td>pe_analyzer</td>
+            <td>fcb48cba-41b4-4e0e-a658-e6c1cddfd7d0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__get_wide_winmain_command_line</td>
+            <td>pe_analyzer</td>
+            <td>7bcc80e9-91b3-4c45-ad6e-087acbe4caa6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__initialize_onexit_table</td>
+            <td>pe_analyzer</td>
+            <td>d051fd3e-15b3-4ca7-aadd-0c918396c5b4</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__initialize_wide_environment</td>
+            <td>pe_analyzer</td>
+            <td>919d0cef-cf39-4acc-b552-7a0f36a487ac</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__invalid_parameter_noinfo</td>
+            <td>pe_analyzer</td>
+            <td>d904a69b-4725-4161-9551-03516c5d4a2c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__purecall</td>
+            <td>pe_analyzer</td>
+            <td>d53a4d9d-0f3f-4bd2-8421-14051c9309da</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__register_onexit_function</td>
+            <td>pe_analyzer</td>
+            <td>e1294fc4-62a7-4b68-aedf-fdd84e6f5196</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__seh_filter_exe</td>
+            <td>pe_analyzer</td>
+            <td>af2ec92e-f8ff-4686-b8e4-1ada835322bd</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__set_app_type</td>
+            <td>pe_analyzer</td>
+            <td>79efe0bc-30dc-4e08-8f6d-a47aecab52ec</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__set_fmode</td>
+            <td>pe_analyzer</td>
+            <td>3eaa9716-83ed-4a17-85e2-f0c0c0f66de3</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__set_new_mode</td>
+            <td>pe_analyzer</td>
+            <td>84d59c22-dae5-4f49-b524-c85566def808</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__wcsicmp</td>
+            <td>pe_analyzer</td>
+            <td>cd73b470-89b2-4a80-976c-2c0a444b03d6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__wtol</td>
+            <td>pe_analyzer</td>
+            <td>c855b3c8-1bc5-4105-86a2-2683d437b879</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o_exit</td>
+            <td>pe_analyzer</td>
+            <td>083489e6-85fb-4b54-a371-cd7cbfc5b0cc</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o_free</td>
+            <td>pe_analyzer</td>
+            <td>7346bf1a-1b13-43e7-8a16-b9423c86d1c9</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o_iswdigit</td>
+            <td>pe_analyzer</td>
+            <td>2c25e902-4f20-4c56-a979-44420b369bb6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o_malloc</td>
+            <td>pe_analyzer</td>
+            <td>8f62595b-6617-4b9a-b4c1-ed7d9388a69a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o_terminate</td>
+            <td>pe_analyzer</td>
+            <td>b7fe6a47-9e32-4ec2-a16f-5dc82824405c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>__CxxFrameHandler3</td>
+            <td>pe_analyzer</td>
+            <td>9158fc79-37f0-498c-b374-b8263a398a34</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>__current_exception</td>
+            <td>pe_analyzer</td>
+            <td>478e5535-976b-420e-937d-eeaf1f792392</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>__current_exception_context</td>
+            <td>pe_analyzer</td>
+            <td>ddc5628f-759c-4112-bcd5-058afa5e1c26</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_CxxThrowException</td>
+            <td>pe_analyzer</td>
+            <td>9f9b677f-4652-4059-90fb-ddc0d1e500e3</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__crt_atexit</td>
+            <td>pe_analyzer</td>
+            <td>fdf23681-d166-495e-b5a9-22de56d0e195</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o___stdio_common_vswprintf</td>
+            <td>pe_analyzer</td>
+            <td>2488bcc2-b377-4698-8834-3c8a70e39fb7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__configure_wide_argv</td>
+            <td>pe_analyzer</td>
+            <td>26c3ef36-cce7-4117-9542-c3d00a6eaa38</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o___std_exception_destroy</td>
+            <td>pe_analyzer</td>
+            <td>7fa9cce0-3996-45a0-81ac-2373da705aa7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o___std_exception_copy</td>
+            <td>pe_analyzer</td>
+            <td>d40b7851-a60f-4597-8587-0614a3528933</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__configthreadlocale</td>
+            <td>pe_analyzer</td>
+            <td>08f6da15-3658-4628-a6ca-f51f1bcb4f69</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o___p__commode</td>
+            <td>pe_analyzer</td>
+            <td>925b10df-2d11-4dee-8ddc-56605208cf52</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__exit</td>
+            <td>pe_analyzer</td>
+            <td>ff8489ce-54f1-455a-ab74-044fe8254c19</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__cexit</td>
+            <td>pe_analyzer</td>
+            <td>6a235e97-78a2-47fd-90af-6f39589e3c3e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__callnewh</td>
+            <td>pe_analyzer</td>
+            <td>d90d631b-1413-42a6-b95c-34f59f3ef239</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__beginthreadex</td>
+            <td>pe_analyzer</td>
+            <td>a490cde0-e2f9-4d2f-a3ab-239e136c64d8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>_o__errno</td>
+            <td>pe_analyzer</td>
+            <td>f2755d86-91f1-40d1-9ba7-5ca8c5d8d56e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>wcsrchr</td>
+            <td>pe_analyzer</td>
+            <td>5426534a-4cfe-4d69-81c5-0e260c798a81</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>wcschr</td>
+            <td>pe_analyzer</td>
+            <td>996dd2f9-1ee6-42e2-ac01-df9ccc43e7fd</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>__C_specific_handler</td>
+            <td>pe_analyzer</td>
+            <td>b66117fc-8cff-47ac-a2f6-4a5eae64fce8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>memcmp</td>
+            <td>pe_analyzer</td>
+            <td>bbf2a40e-456f-41b5-a3d2-55e9af2ac82c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>memcpy</td>
+            <td>pe_analyzer</td>
+            <td>1687e8fc-d4b2-4585-9f18-cc230efdef69</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>memmove</td>
+            <td>pe_analyzer</td>
+            <td>65f257f3-9c49-4892-afac-3a7c5501eea1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LockResource</td>
+            <td>pe_analyzer</td>
+            <td>aca81422-b3bf-477a-9f4a-d2f6813a008d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetModuleHandleExW</td>
+            <td>pe_analyzer</td>
+            <td>38a3282d-2d4c-46e5-9244-cf0d42191268</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FindResourceExW</td>
+            <td>pe_analyzer</td>
+            <td>6bef98fe-eaf9-410c-8097-92475078237b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LoadResource</td>
+            <td>pe_analyzer</td>
+            <td>d452f0ff-0148-4b96-a5cb-94bc8787719b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetModuleHandleA</td>
+            <td>pe_analyzer</td>
+            <td>3af1ed65-b620-4718-99a7-209e0ba8fb78</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetModuleFileNameA</td>
+            <td>pe_analyzer</td>
+            <td>c6c26c26-1d3c-4176-b546-0d75000d1dcd</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FreeLibrary</td>
+            <td>pe_analyzer</td>
+            <td>1908c622-a2f0-46d4-b8db-9e730feddfb2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetProcAddress</td>
+            <td>pe_analyzer</td>
+            <td>48331ff6-714c-4ae1-8c4a-84bbe8ec1b59</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetModuleHandleW</td>
+            <td>pe_analyzer</td>
+            <td>a1b781c0-cef6-404c-ab3d-7242572b5785</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetModuleFileNameW</td>
+            <td>pe_analyzer</td>
+            <td>e3221b35-3533-47a3-a6e3-4eaec9907a81</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LeaveCriticalSection</td>
+            <td>pe_analyzer</td>
+            <td>604385b6-63e9-4a18-85e1-e32de5d869b8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>InitializeCriticalSectionEx</td>
+            <td>pe_analyzer</td>
+            <td>548fbf67-9ef1-457c-acc4-dfc8fe0d3969</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WaitForSingleObject</td>
+            <td>pe_analyzer</td>
+            <td>6beb1e2a-e0cf-4a88-9042-2f94528ac3bf</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ReleaseSemaphore</td>
+            <td>pe_analyzer</td>
+            <td>a1f6eab7-9ab6-482f-9085-dc18b2adb352</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ReleaseSRWLockExclusive</td>
+            <td>pe_analyzer</td>
+            <td>8c021e10-90dc-405a-98c0-5ba330200e1c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EnterCriticalSection</td>
+            <td>pe_analyzer</td>
+            <td>c773e4ba-f499-480d-8c8d-8b454f4c8ef7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetEvent</td>
+            <td>pe_analyzer</td>
+            <td>e4768e4f-0f0c-402c-a778-b0c30b1dcf6c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateEventExW</td>
+            <td>pe_analyzer</td>
+            <td>ded7e70e-7127-452f-b65b-70c4a73cba20</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>AcquireSRWLockExclusive</td>
+            <td>pe_analyzer</td>
+            <td>72ae2c60-17dc-4dd5-a3e3-acf3fcede805</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ReleaseMutex</td>
+            <td>pe_analyzer</td>
+            <td>3001ea50-ff0e-4898-880b-3007c5449dff</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WaitForSingleObjectEx</td>
+            <td>pe_analyzer</td>
+            <td>2727795a-ee65-454c-95a7-7298bee39a33</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DeleteCriticalSection</td>
+            <td>pe_analyzer</td>
+            <td>b8b7fa3f-6fae-42e5-8743-97d838e9129f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>AcquireSRWLockShared</td>
+            <td>pe_analyzer</td>
+            <td>e52e4ab5-02dd-4dc4-9b9f-ad5d87ec6c23</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateMutexExW</td>
+            <td>pe_analyzer</td>
+            <td>f2cefdb6-e429-444d-bdcf-d651aa5ddefc</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>OpenSemaphoreW</td>
+            <td>pe_analyzer</td>
+            <td>f3e283fe-b663-42d4-a0f2-d29969d0a8aa</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ReleaseSRWLockShared</td>
+            <td>pe_analyzer</td>
+            <td>5ad0265c-e2ca-4eb0-958d-ae9333232e91</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateSemaphoreExW</td>
+            <td>pe_analyzer</td>
+            <td>56d7c987-38ca-4bb3-a2a8-6bd4d22f014d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetProcessHeap</td>
+            <td>pe_analyzer</td>
+            <td>f4273c36-df9e-4a4b-b236-fed419c55aa2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>HeapAlloc</td>
+            <td>pe_analyzer</td>
+            <td>e388e5cf-3d6c-449e-88bf-d89f4ccfdfee</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>HeapSetInformation</td>
+            <td>pe_analyzer</td>
+            <td>552a7043-cd0a-46a0-a6d0-f31fa1bbe80a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>HeapFree</td>
+            <td>pe_analyzer</td>
+            <td>b8d798b5-6df0-4994-acba-e7233a19a7a1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>UnhandledExceptionFilter</td>
+            <td>pe_analyzer</td>
+            <td>c93b4774-6913-444b-8f29-7b97a43ca029</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetUnhandledExceptionFilter</td>
+            <td>pe_analyzer</td>
+            <td>882ec404-3eb4-4455-96d1-902c464d7013</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RaiseException</td>
+            <td>pe_analyzer</td>
+            <td>4a9afd3d-5cc6-4792-8a5e-95a9b8db007e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetLastError</td>
+            <td>pe_analyzer</td>
+            <td>46e8b0ad-b02e-4860-9f40-ddb998007282</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetLastError</td>
+            <td>pe_analyzer</td>
+            <td>7d7d16d9-6969-403f-b38b-5b9f9f89bd33</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CloseThreadpoolTimer</td>
+            <td>pe_analyzer</td>
+            <td>d51d3929-757f-46e1-96a6-9d53ae699a6d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WaitForThreadpoolTimerCallbacks</td>
+            <td>pe_analyzer</td>
+            <td>151badb8-17e1-4bda-89d5-64be9902d7e1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateThreadpoolTimer</td>
+            <td>pe_analyzer</td>
+            <td>b3f1936c-3de8-48cd-80cb-67988a3c0d8d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetThreadpoolTimer</td>
+            <td>pe_analyzer</td>
+            <td>807bdde8-d9e7-401f-ac2a-18b41c5e7123</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetCurrentProcess</td>
+            <td>pe_analyzer</td>
+            <td>8e25703e-0716-45f7-af71-f6d3ead8d908</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>OpenProcessToken</td>
+            <td>pe_analyzer</td>
+            <td>80a1309b-704d-4379-812c-2063015c5f9d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateProcessW</td>
+            <td>pe_analyzer</td>
+            <td>8c6e9892-2eda-4a0c-8df2-d05518c96678</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>TerminateProcess</td>
+            <td>pe_analyzer</td>
+            <td>359a00ee-b0c7-45b0-9f41-bc65997450e7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetCurrentThreadId</td>
+            <td>pe_analyzer</td>
+            <td>ddce7cb2-4801-479d-b9d2-da81f646db81</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetStartupInfoW</td>
+            <td>pe_analyzer</td>
+            <td>4af02669-de25-4452-a423-861570eb6abf</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetCurrentProcessId</td>
+            <td>pe_analyzer</td>
+            <td>65bc4cf0-76f6-43f3-b852-04eff8bf34d8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FormatMessageW</td>
+            <td>pe_analyzer</td>
+            <td>c35c2ed3-371b-447b-8173-951d1d07ae63</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FindNLSString</td>
+            <td>pe_analyzer</td>
+            <td>5e8f41e1-4861-43ea-9215-f2728f5732ea</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetLocaleInfoW</td>
+            <td>pe_analyzer</td>
+            <td>5a036ae0-12b5-4e36-9bb0-d84802d27cd5</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetACP</td>
+            <td>pe_analyzer</td>
+            <td>64ff63e4-e480-4aeb-8a3d-49383a807d5e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsDebuggerPresent</td>
+            <td>pe_analyzer</td>
+            <td>5a67db97-4bf3-42cc-b2eb-6bbaac5f296d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>OutputDebugStringW</td>
+            <td>pe_analyzer</td>
+            <td>00fc123c-27a8-4e74-8d14-9e232fa8f6a6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DebugBreak</td>
+            <td>pe_analyzer</td>
+            <td>d32a99c3-6e8a-4444-aa6f-c3e6eb4a5f3a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CloseHandle</td>
+            <td>pe_analyzer</td>
+            <td>84f09c28-0a19-4c13-8652-3dcdd878d0ea</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoTaskMemFree</td>
+            <td>pe_analyzer</td>
+            <td>b360b521-33e5-4414-a0c5-b0991c93dce7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoCreateInstance</td>
+            <td>pe_analyzer</td>
+            <td>10e9f39f-dd2e-4d2b-81ea-3a2c444c3383</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoInitializeEx</td>
+            <td>pe_analyzer</td>
+            <td>9552f527-540c-4c56-b697-b2350b4c1fc6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>PropVariantClear</td>
+            <td>pe_analyzer</td>
+            <td>5a81b4b9-074a-47eb-8d00-9b63fa8bf8d1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoUninitialize</td>
+            <td>pe_analyzer</td>
+            <td>c5afd2be-c97b-4c1a-8882-58c9798e5af1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoWaitForMultipleHandles</td>
+            <td>pe_analyzer</td>
+            <td>eabe5104-000b-444e-ba04-1154ad346ed2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoCreateGuid</td>
+            <td>pe_analyzer</td>
+            <td>fd106e6e-5968-4aca-84ba-2e03d858fa52</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoTaskMemAlloc</td>
+            <td>pe_analyzer</td>
+            <td>72c0e6a8-72ed-4bc4-b0c2-275b3fbe5577</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CoCreateFreeThreadedMarshaler</td>
+            <td>pe_analyzer</td>
+            <td>d68d91d4-0504-4b79-991b-0cbfda1dd79b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegSetKeyValueW</td>
+            <td>pe_analyzer</td>
+            <td>89beef03-8858-45bb-9268-8533c882ed8b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>MulDiv</td>
+            <td>pe_analyzer</td>
+            <td>771a8bdf-7879-4711-940e-8d6328cdc01b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>PathFindExtensionW</td>
+            <td>pe_analyzer</td>
+            <td>5f5bd561-536b-4e22-ac60-bc1416535f0f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>PathIsFileSpecW</td>
+            <td>pe_analyzer</td>
+            <td>5378fbac-8344-4764-8adf-6a0fc0cce986</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>PathFileExistsW</td>
+            <td>pe_analyzer</td>
+            <td>523038cc-2ce0-4f30-8088-00807091c32c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WindowsDeleteString</td>
+            <td>pe_analyzer</td>
+            <td>a453d4bb-24ba-45a5-8071-d22c27a5bf7d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WindowsCreateString</td>
+            <td>pe_analyzer</td>
+            <td>43fc4940-3d55-47fc-a1df-97e49de4648f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WindowsCreateStringReference</td>
+            <td>pe_analyzer</td>
+            <td>c3e2847d-da54-4ace-ad73-1cdff23b596b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WindowsGetStringRawBuffer</td>
+            <td>pe_analyzer</td>
+            <td>d5e9b9e2-4d03-4da7-84cd-e79055fa6148</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegQueryValueExW</td>
+            <td>pe_analyzer</td>
+            <td>85f44bf0-90ba-4464-a91d-f0cff66296f1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegGetValueW</td>
+            <td>pe_analyzer</td>
+            <td>468c8bcb-58b3-4a2c-9003-d1ac39c2a9b0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegSetValueExW</td>
+            <td>pe_analyzer</td>
+            <td>6f4d9f4f-cb57-43b9-9df5-742bb2b8547a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegEnumValueW</td>
+            <td>pe_analyzer</td>
+            <td>b7bce9b7-ca56-4c3b-a679-8224bdd92ee0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegQueryInfoKeyW</td>
+            <td>pe_analyzer</td>
+            <td>d72b2935-d970-4106-b661-33071296eb2a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegCreateKeyExW</td>
+            <td>pe_analyzer</td>
+            <td>a1c2bcdf-6443-45e1-94f1-b14c14d495c6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegCloseKey</td>
+            <td>pe_analyzer</td>
+            <td>a7641e30-4bc2-4a5d-9bde-2389d36378d8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegOpenKeyExW</td>
+            <td>pe_analyzer</td>
+            <td>6c97953a-6415-40df-b11f-c12ef876bce8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegDeleteKeyExW</td>
+            <td>pe_analyzer</td>
+            <td>581d0686-20dd-44e8-99f5-912701751830</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RoGetActivationFactory</td>
+            <td>pe_analyzer</td>
+            <td>4f148d8a-e164-413b-b030-d576197a3aa5</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LocalUnlock</td>
+            <td>pe_analyzer</td>
+            <td>f61d152e-1ae4-444f-bd73-21de38260178</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LocalFree</td>
+            <td>pe_analyzer</td>
+            <td>b12811e6-c6c9-4ac4-a0d5-9618874d1107</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LocalLock</td>
+            <td>pe_analyzer</td>
+            <td>2903ec09-0fd1-4efa-9cf6-ab845f491cab</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GlobalAlloc</td>
+            <td>pe_analyzer</td>
+            <td>9ac28887-742b-45bf-b64a-029a26132565</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GlobalFree</td>
+            <td>pe_analyzer</td>
+            <td>6ad2c21e-d4f7-4150-b15f-0cee4dc1014d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LocalAlloc</td>
+            <td>pe_analyzer</td>
+            <td>cbdf0c63-d871-403b-83f3-880b314b3f0d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LocalReAlloc</td>
+            <td>pe_analyzer</td>
+            <td>fadb5ce4-74ef-44b3-8a79-b3c1b38d2c35</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DeleteFileW</td>
+            <td>pe_analyzer</td>
+            <td>16356ed0-ec10-44d0-9645-7084314fec36</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetFileAttributesW</td>
+            <td>pe_analyzer</td>
+            <td>d6dce0ff-9fad-4ce2-9bb4-7de51e98a4bd</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetEndOfFile</td>
+            <td>pe_analyzer</td>
+            <td>7a6d6987-559c-4189-9356-353bcba40a42</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetFileAttributesExW</td>
+            <td>pe_analyzer</td>
+            <td>9cb6bb62-74b8-41cc-8ef7-a4cd5c0d3a19</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetFileInformationByHandle</td>
+            <td>pe_analyzer</td>
+            <td>b0b4d393-4a07-4859-971d-7069ab8626ba</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FindClose</td>
+            <td>pe_analyzer</td>
+            <td>b8f86e36-bb8f-479f-9cdc-e347a5fbedb6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FindFirstFileW</td>
+            <td>pe_analyzer</td>
+            <td>a96c8fb9-1973-484e-8e79-f8ab3006adc6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateFileW</td>
+            <td>pe_analyzer</td>
+            <td>3e5089cc-89dd-4129-9380-bcfacc370772</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ReadFile</td>
+            <td>pe_analyzer</td>
+            <td>a11ab67e-8426-465d-abc0-83ded0d8e85f</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDiskFreeSpaceExW</td>
+            <td>pe_analyzer</td>
+            <td>795ca141-7e08-4192-b743-e57b4c7eee72</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetFullPathNameW</td>
+            <td>pe_analyzer</td>
+            <td>20554d5d-c4ca-4e40-9d76-ba3c3155e7d1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateDirectoryW</td>
+            <td>pe_analyzer</td>
+            <td>40e07fc0-727d-48ef-961f-fc06ce47e7d1</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WriteFile</td>
+            <td>pe_analyzer</td>
+            <td>e4132699-276d-4f92-98a1-4ac0907cf955</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SHStrDupW</td>
+            <td>pe_analyzer</td>
+            <td>a4a69168-ee63-45c0-8fa3-d0c6115e766b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetTokenInformation</td>
+            <td>pe_analyzer</td>
+            <td>131494b0-549b-4424-90da-6aff040d5598</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetCurrentDirectoryW</td>
+            <td>pe_analyzer</td>
+            <td>4fb7b1f2-09b1-49cd-bc2c-2f9c5eec3c21</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetCommandLineW</td>
+            <td>pe_analyzer</td>
+            <td>76c66dc8-f39c-42dc-8a78-6931f2287a7a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetCurrentDirectoryW</td>
+            <td>pe_analyzer</td>
+            <td>ec269f76-9d1f-453e-bd1a-ab17190faef4</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FoldStringW</td>
+            <td>pe_analyzer</td>
+            <td>76da3d0d-1157-494c-8e84-b1f7a748bd30</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>WideCharToMultiByte</td>
+            <td>pe_analyzer</td>
+            <td>2309b30e-be8a-4a36-88bc-f298bdf1b007</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CompareStringOrdinal</td>
+            <td>pe_analyzer</td>
+            <td>67643751-1b3f-46fc-aa24-4063608d8790</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>MultiByteToWideChar</td>
+            <td>pe_analyzer</td>
+            <td>a77ad69d-5310-4038-a986-468c6761c515</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>K32GetModuleFileNameExW</td>
+            <td>pe_analyzer</td>
+            <td>abbb24d1-a1ca-485a-9bea-ee5d5b2b4862</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetUserDefaultUILanguage</td>
+            <td>pe_analyzer</td>
+            <td>fd579a56-5e7b-4703-a50f-ead83cb2b62b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetLocalTime</td>
+            <td>pe_analyzer</td>
+            <td>1c1118c4-ab98-49ee-bc55-59283f3bc043</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetSystemTimeAsFileTime</td>
+            <td>pe_analyzer</td>
+            <td>a2838274-5199-4041-b590-e5e5e89e31b6</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDateFormatW</td>
+            <td>pe_analyzer</td>
+            <td>70b4d858-9573-43d6-ba76-f3a62851ff48</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetTimeFormatW</td>
+            <td>pe_analyzer</td>
+            <td>2753839b-2846-4b6b-9017-b948f5522b9d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>Ordinal_170</td>
+            <td>pe_analyzer</td>
+            <td>1297453a-e4ec-4a89-910e-80c988c85f8c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>MapViewOfFile</td>
+            <td>pe_analyzer</td>
+            <td>9224b572-ccc7-474d-8392-cbc99dc2aa42</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateFileMappingW</td>
+            <td>pe_analyzer</td>
+            <td>33ed8012-e6d7-4815-b5ce-89756fe09de8</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>UnmapViewOfFile</td>
+            <td>pe_analyzer</td>
+            <td>a39d551f-25ad-408e-99c3-f758b4dfb477</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegCreateKeyW</td>
+            <td>pe_analyzer</td>
+            <td>d02dfe81-a8e5-47d4-aa02-719f609234e0</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>LocalSize</td>
+            <td>pe_analyzer</td>
+            <td>84c2f714-bb56-40f2-b266-15593bd75942</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GlobalLock</td>
+            <td>pe_analyzer</td>
+            <td>318a4a98-eb63-4d55-a665-7bce62c45df9</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GlobalUnlock</td>
+            <td>pe_analyzer</td>
+            <td>cb174256-0531-4308-80d8-78c8cea26d30</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetDpiForMonitor</td>
+            <td>pe_analyzer</td>
+            <td>6274e2a9-9dc1-4765-990b-1672b55ced62</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>lstrcmpiW</td>
+            <td>pe_analyzer</td>
+            <td>b5d7ad83-87f6-497d-b492-a27add24e3fb</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RegisterApplicationRestart</td>
+            <td>pe_analyzer</td>
+            <td>03aa11a7-b41e-4b22-a98d-ccb07f617086</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EventRegister</td>
+            <td>pe_analyzer</td>
+            <td>033191db-9e32-4d0c-b27c-ec1566770791</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EventUnregister</td>
+            <td>pe_analyzer</td>
+            <td>611cf56c-673f-4476-8546-4d5d7a10a0f9</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EventWriteTransfer</td>
+            <td>pe_analyzer</td>
+            <td>fa4adbd0-79ac-4779-a728-324b3b31fd4a</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>EventSetInformation</td>
+            <td>pe_analyzer</td>
+            <td>2e46c001-2985-4c31-942a-d66a48912364</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsTextUnicode</td>
+            <td>pe_analyzer</td>
+            <td>7b9ba014-16b5-42a6-b1ac-99016d1f7db7</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>FindResourceW</td>
+            <td>pe_analyzer</td>
+            <td>af35cb4a-bd99-4f03-b7d7-f20a1d62836e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RtlVirtualUnwind</td>
+            <td>pe_analyzer</td>
+            <td>b3a0e4aa-7141-439b-bb19-90725b438cd2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RtlLookupFunctionEntry</td>
+            <td>pe_analyzer</td>
+            <td>09304d0d-d4dc-4508-9165-d7ef38961e2d</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RtlCaptureContext</td>
+            <td>pe_analyzer</td>
+            <td>f4c5eb9d-f5cc-4545-8bf8-0c4698d5995e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>IsProcessorFeaturePresent</td>
+            <td>pe_analyzer</td>
+            <td>3ee32e58-3f6b-4720-bb11-8f2b8fd03919</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>GetProcessMitigationPolicy</td>
+            <td>pe_analyzer</td>
+            <td>113d9a9c-8ad1-4260-8c3e-3d07cf09454c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>QueryPerformanceCounter</td>
+            <td>pe_analyzer</td>
+            <td>e027c104-d917-451a-ae61-2f0cb5b623aa</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>InitializeSListHead</td>
+            <td>pe_analyzer</td>
+            <td>75de1a3b-9f42-411a-886d-2f077a7f89d2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>SetRestrictedErrorInfo</td>
+            <td>pe_analyzer</td>
+            <td>4d682116-6c9d-41f6-9675-a5255fc01214</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>RoGetMatchingRestrictedErrorInfo</td>
+            <td>pe_analyzer</td>
+            <td>883cd124-586f-4869-ae2a-c32ad39f14e9</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ImageList_Create</td>
+            <td>pe_analyzer</td>
+            <td>b9043471-9cc0-442f-b944-3a755ed111fb</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ImageList_SetBkColor</td>
+            <td>pe_analyzer</td>
+            <td>fcba2a7a-dea1-42be-9713-60097d603c5e</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>Ordinal_381</td>
+            <td>pe_analyzer</td>
+            <td>804faa80-4841-4652-a217-6e34975d5dad</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ImageList_ReplaceIcon</td>
+            <td>pe_analyzer</td>
+            <td>5a3d5807-d4f1-44d1-b098-a230ff0a3276</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>Ordinal_410</td>
+            <td>pe_analyzer</td>
+            <td>44ed77f3-4a30-4ab9-84e4-cc3ca2539154</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ImageList_Draw</td>
+            <td>pe_analyzer</td>
+            <td>510c8f3a-7784-4020-8c5b-d314f7ae1c80</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ImageList_GetIconSize</td>
+            <td>pe_analyzer</td>
+            <td>6e6364bb-d63d-411f-8463-4bce01925aa2</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>Ordinal_413</td>
+            <td>pe_analyzer</td>
+            <td>5e7174f0-6a52-425b-9027-5cd7c2c0ba84</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ImageList_Destroy</td>
+            <td>pe_analyzer</td>
+            <td>072f2371-ec39-4a00-b394-f558eb44735b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>Ordinal_345</td>
+            <td>pe_analyzer</td>
+            <td>9ce18fbb-180c-4a73-9f71-c73c3375601c</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>CreateStatusWindowW</td>
+            <td>pe_analyzer</td>
+            <td>079d80cc-8c52-4026-b9ce-b104f6cef05b</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>ResolveDelayLoadedAPI</td>
+            <td>pe_analyzer</td>
+            <td>d08b4417-8d13-4d8c-894c-22c022f8f619</td>
+        </tr>
+        
+        <tr>
+            <td>imported_function</td>
+            <td>DelayLoadFailureHook</td>
+            <td>pe_analyzer</td>
+            <td>914f61f6-1d7d-4ebe-9726-57df4c5ede71</td>
+        </tr>
+        
+    </table>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Correlation Findings</h2>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Rule</th>
+            <th>Explanation</th>
+            <th>Confidence</th>
+        </tr>
+        
+    </table>
+    </div>
+
+    <p>No correlation rules matched.</p>
+</section>
+
+<section class="card">
+    <h2>Investigation Timeline</h2>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Timestamp</th>
+            <th>Event</th>
+            <th>Finding</th>
+            <th>Source</th>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>http://schemas.microsoft.com/SMI/2016/WindowsSettings</td>
+            <td>indicator_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>https://go.microsoft.com/fwlink/?LinkId=834783</td>
+            <td>indicator_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>https://go.microsoft.com/fwlink/p/?linkid=838060</td>
+            <td>indicator_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>5.1.0.0</td>
+            <td>indicator_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>6.0.0.0</td>
+            <td>indicator_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MALTRACE_PE_Header</td>
+            <td>yara_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetMapMode</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetViewportExtEx</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetWindowExtEx</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LPtoDP</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetBkMode</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetTextMetricsW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>TextOutW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>AbortDoc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EndDoc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetAbortProc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>StartDocW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>StartPage</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateDCW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EnumFontsW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetTextFaceW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDeviceCaps</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DeleteDC</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DeleteObject</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetBkColor</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateSolidBrush</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetTextExtentPoint32W</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SelectObject</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateCompatibleDC</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EndPage</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateFontIndirectW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>PostQuitMessage</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>BeginPaint</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EndPaint</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FillRect</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DrawTextW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DrawFocusRect</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DefWindowProcW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>TrackMouseEvent</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>InvalidateRect</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DestroyIcon</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetThreadDpiAwarenessContext</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DialogBoxParamW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LoadIconW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetFocus</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MessageBoxW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ShowWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetCursor</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetActiveWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EnableMenuItem</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsIconic</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetFocus</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MessageBeep</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetForegroundWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDlgCtrlID</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetWindowPos</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RedrawWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetKeyboardLayout</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CharNextW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetWinEventHook</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>TranslateAcceleratorW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsDialogMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>TranslateMessage</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DispatchMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>UnhookWinEvent</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetWindowTextW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetMenu</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetSubMenu</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>OpenClipboard</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsClipboardFormatAvailable</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CloseClipboard</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CheckMenuItem</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetDlgItemTextW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDlgItemTextW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EndDialog</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SendDlgItemMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetScrollPos</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>UpdateWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetWindowPlacement</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetWindowPlacement</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CharUpperW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetSystemMenu</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LoadAcceleratorsW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetWindowLongW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MonitorFromWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegisterWindowMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LoadCursorW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LoadImageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegisterClassExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetWindowLongW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>PeekMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetWindowTextW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EnableWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateDialogParamW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DrawTextExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateDialogIndirectParamW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetPropW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetPropW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDlgItem</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RemovePropW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CheckDlgButton</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CheckRadioButton</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsDlgButtonChecked</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>NotifyWinEvent</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateWindowExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetWindowTextLengthW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetClientRect</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DestroyWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDpiForWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SystemParametersInfoForDpi</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SendMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MoveWindow</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDC</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LoadStringW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>PostMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ReleaseDC</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>wcscmp</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>wcsnlen</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>memset</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_c_exit</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_initterm_e</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_initterm</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_register_thread_local_exe_atexit_callback</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__get_wide_winmain_command_line</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__initialize_onexit_table</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__initialize_wide_environment</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__invalid_parameter_noinfo</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__purecall</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__register_onexit_function</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__seh_filter_exe</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__set_app_type</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__set_fmode</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__set_new_mode</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__wcsicmp</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__wtol</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o_exit</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o_free</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o_iswdigit</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o_malloc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o_terminate</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>__CxxFrameHandler3</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>__current_exception</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>__current_exception_context</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_CxxThrowException</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__crt_atexit</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o___stdio_common_vswprintf</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__configure_wide_argv</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o___std_exception_destroy</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o___std_exception_copy</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__configthreadlocale</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o___p__commode</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__exit</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__cexit</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__callnewh</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__beginthreadex</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>_o__errno</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>wcsrchr</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>wcschr</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>__C_specific_handler</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>memcmp</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>memcpy</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>memmove</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LockResource</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetModuleHandleExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FindResourceExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LoadResource</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetModuleHandleA</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetModuleFileNameA</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FreeLibrary</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetProcAddress</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetModuleHandleW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetModuleFileNameW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LeaveCriticalSection</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>InitializeCriticalSectionEx</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WaitForSingleObject</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ReleaseSemaphore</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ReleaseSRWLockExclusive</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EnterCriticalSection</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetEvent</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateEventExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>AcquireSRWLockExclusive</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ReleaseMutex</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WaitForSingleObjectEx</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DeleteCriticalSection</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>AcquireSRWLockShared</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateMutexExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>OpenSemaphoreW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ReleaseSRWLockShared</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateSemaphoreExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetProcessHeap</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>HeapAlloc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>HeapSetInformation</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>HeapFree</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>UnhandledExceptionFilter</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetUnhandledExceptionFilter</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RaiseException</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetLastError</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetLastError</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CloseThreadpoolTimer</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WaitForThreadpoolTimerCallbacks</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateThreadpoolTimer</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetThreadpoolTimer</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetCurrentProcess</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>OpenProcessToken</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateProcessW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>TerminateProcess</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetCurrentThreadId</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetStartupInfoW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetCurrentProcessId</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FormatMessageW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FindNLSString</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetLocaleInfoW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetACP</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsDebuggerPresent</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>OutputDebugStringW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DebugBreak</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CloseHandle</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoTaskMemFree</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoCreateInstance</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoInitializeEx</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>PropVariantClear</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoUninitialize</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoWaitForMultipleHandles</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoCreateGuid</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoTaskMemAlloc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CoCreateFreeThreadedMarshaler</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegSetKeyValueW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MulDiv</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>PathFindExtensionW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>PathIsFileSpecW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>PathFileExistsW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WindowsDeleteString</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WindowsCreateString</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WindowsCreateStringReference</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WindowsGetStringRawBuffer</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegQueryValueExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegGetValueW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegSetValueExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegEnumValueW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegQueryInfoKeyW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegCreateKeyExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegCloseKey</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegOpenKeyExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegDeleteKeyExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RoGetActivationFactory</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LocalUnlock</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LocalFree</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LocalLock</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GlobalAlloc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GlobalFree</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LocalAlloc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LocalReAlloc</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DeleteFileW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetFileAttributesW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetEndOfFile</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetFileAttributesExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetFileInformationByHandle</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FindClose</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FindFirstFileW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateFileW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ReadFile</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDiskFreeSpaceExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetFullPathNameW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateDirectoryW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WriteFile</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SHStrDupW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetTokenInformation</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetCurrentDirectoryW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetCommandLineW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetCurrentDirectoryW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FoldStringW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>WideCharToMultiByte</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CompareStringOrdinal</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MultiByteToWideChar</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>K32GetModuleFileNameExW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetUserDefaultUILanguage</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetLocalTime</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetSystemTimeAsFileTime</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDateFormatW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetTimeFormatW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>Ordinal_170</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>MapViewOfFile</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateFileMappingW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>UnmapViewOfFile</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegCreateKeyW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>LocalSize</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GlobalLock</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GlobalUnlock</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetDpiForMonitor</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>lstrcmpiW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RegisterApplicationRestart</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EventRegister</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EventUnregister</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EventWriteTransfer</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>EventSetInformation</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsTextUnicode</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>FindResourceW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RtlVirtualUnwind</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RtlLookupFunctionEntry</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RtlCaptureContext</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>IsProcessorFeaturePresent</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>GetProcessMitigationPolicy</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>QueryPerformanceCounter</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>InitializeSListHead</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>SetRestrictedErrorInfo</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>RoGetMatchingRestrictedErrorInfo</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ImageList_Create</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ImageList_SetBkColor</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>Ordinal_381</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ImageList_ReplaceIcon</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>Ordinal_410</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ImageList_Draw</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ImageList_GetIconSize</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>Ordinal_413</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ImageList_Destroy</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>Ordinal_345</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>CreateStatusWindowW</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>ResolveDelayLoadedAPI</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+        <tr>
+            <td>2026-11-28T17:18:34.143184+00:00</td>
+            <td>evidence_observed</td>
+            <td>DelayLoadFailureHook</td>
+            <td>pe_analyzer</td>
+        </tr>
+        
+    </table>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Analysis Errors</h2>
+    <ul>
+        <li>No analyzer errors recorded.</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Limitations and Analyst Notes</h2>
+    <ul><li>Static analysis does not execute the submitted file.</li><li>Imported functions indicate potential capabilities, not confirmed execution.</li><li>Extracted strings and indicators are not proof of malicious activity.</li><li>YARA matches must be interpreted in context.</li><li>Correlation findings represent inferred relationships, not confirmed behaviour.</li><li>A lack of detected indicators does not establish that a file is safe or benign.</li><li>Risk assessments depend on the available analyzers and detection rules.</li></ul>
+</section>
+
+<footer>
+    MALTRACE | Report Version 1.1
+    <br>
+    This report is generated automatically. Findings require analyst interpretation.
+</footer>
+
+</div>
+</body>
+</html>
