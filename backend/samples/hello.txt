@@ -1,0 +1,5 @@
+MALTRACE static analysis test file.
+MALTRACE testing sample.
+
+This is a harmless test file.
+Testing static analysis and file identification.

@@ -1,0 +1,2 @@
+This is a MALTRACE_YARA_TEST file.
+We are testing our YARA detection engine.
